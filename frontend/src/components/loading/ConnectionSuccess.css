@@ -1,0 +1,390 @@
+
+/* =========================================
+   CONNECTION SUCCESS SCREEN
+========================================= */
+
+.connection-screen {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 30px 7%;
+
+  background-color: #ffffff;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+
+  color: #111111;
+  font-family: inherit;
+  box-sizing: border-box;
+  cursor: auto;
+
+  animation: connection-fade-in 0.3s ease;
+}
+
+.connection-screen * {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.connection-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-bottom: 20px;
+
+  border-bottom: 1px solid #dddddd;
+}
+
+.connection-brand {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.connection-brand span {
+  color: #888888;
+}
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #555555;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.connection-dot {
+  width: 7px;
+  height: 7px;
+
+  background: #111111;
+  border-radius: 50%;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.connection-content {
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  padding: 30px 0;
+
+  text-align: center;
+}
+
+.connection-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100px;
+  height: 100px;
+
+  margin-bottom: 25px;
+
+  background: #fafafa;
+  border: 1px solid #dddddd;
+  border-radius: 50%;
+
+  animation: connection-icon-in 0.4s ease;
+}
+
+.connection-eyebrow {
+  color: #777777;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.connection-content h1 {
+  margin: 18px 0;
+
+  color: #111111;
+
+  font-size: clamp(36px, 7vw, 95px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -4px;
+}
+
+.connection-content h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #111111;
+}
+
+.connection-description {
+  max-width: 500px;
+  margin: 5px 0 20px;
+
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   SYSTEM CHECKLIST
+========================================= */
+
+.connection-checklist {
+  width: 100%;
+  max-width: 400px;
+
+  padding: 8px 18px;
+
+  background: #fafafa;
+  border: 1px solid #dddddd;
+
+  text-align: left;
+}
+
+.connection-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 0;
+
+  border-bottom: 1px solid #e5e5e5;
+
+  color: #444444;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.connection-check-item:last-child {
+  border-bottom: none;
+}
+
+.connection-check-item svg {
+  color: #111111;
+  flex-shrink: 0;
+}
+
+.connection-check-item strong {
+  margin-left: auto;
+
+  color: #111111;
+  font-size: 11px;
+}
+
+/* =========================================
+   ENTER PORTFOLIO BUTTON
+========================================= */
+
+.connection-enter-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+
+  margin-top: 25px;
+  padding: 14px 25px;
+
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.connection-enter-button:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+.connection-enter-button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 4px;
+}
+
+.connection-entering {
+  margin-top: 15px;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+
+  animation: connection-pulse 1s infinite;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.connection-footer {
+  width: 100%;
+}
+
+.connection-progress {
+  width: 100%;
+  height: 3px;
+
+  background: #e5e5e5;
+  overflow: hidden;
+}
+
+.connection-progress-fill {
+  width: 100%;
+  height: 100%;
+
+  background: #111111;
+  transform-origin: left;
+
+  animation: connection-progress 1.5s linear forwards;
+}
+
+.connection-footer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-top: 15px;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes connection-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes connection-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes connection-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes connection-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .connection-screen {
+    padding: 25px 5%;
+    background-size: 25px 25px;
+  }
+
+  .connection-brand {
+    font-size: 16px;
+  }
+
+  .connection-status {
+    font-size: 9px;
+  }
+
+  .connection-content h1 {
+    letter-spacing: -1.5px;
+  }
+
+  .connection-content h1 span {
+    -webkit-text-stroke: 1px #111111;
+  }
+
+  .connection-icon {
+    width: 80px;
+    height: 80px;
+  }
+
+  .connection-icon svg {
+    width: 50px;
+    height: 50px;
+  }
+
+  .connection-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .connection-footer-meta {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .connection-screen,
+  .connection-screen *,
+  .connection-screen *::before,
+  .connection-screen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

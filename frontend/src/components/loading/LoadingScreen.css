@@ -1,0 +1,1133 @@
+
+/* =========================================
+   DEVELOPER BOOT SEQUENCE
+========================================= */
+
+.boot-screen {
+  --boot-primary: #111111;
+  --boot-secondary: #555555;
+  --boot-muted: #777777;
+  --boot-border: #d9d9d9;
+  --boot-surface: #fafafa;
+
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 95px 7% 30px;
+
+  background-color: #ffffff;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+
+  color: var(--boot-primary);
+  font-family: inherit;
+  box-sizing: border-box;
+  overflow: hidden;
+  cursor: auto;
+}
+
+.boot-screen * {
+  box-sizing: border-box;
+}
+
+.boot-screen a,
+.boot-screen button {
+  cursor: pointer;
+}
+
+.boot-screen a:focus-visible,
+.boot-screen button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.boot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid var(--boot-border);
+}
+
+.boot-brand {
+  color: var(--boot-primary);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.boot-brand span {
+  color: #888888;
+}
+
+.boot-connection {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--boot-secondary);
+}
+
+.boot-status-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+
+  background: #111111;
+  border-radius: 50%;
+
+  animation: boot-pulse 1.5s infinite;
+}
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.boot-intro {
+  padding: 28px 0 25px;
+}
+
+.boot-intro-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.boot-eyebrow,
+.boot-section-number {
+  color: var(--boot-muted);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.boot-intro h1 {
+  margin: 18px 0;
+
+  color: #111111;
+
+  font-size: clamp(38px, 5.5vw, 80px);
+  font-weight: 900;
+  line-height: 0.98;
+  letter-spacing: -3.5px;
+}
+
+.boot-intro h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #111111;
+}
+
+.boot-intro p {
+  max-width: 650px;
+  margin: 16px 0 0;
+
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   TERMINAL
+========================================= */
+
+.boot-terminal {
+  position: relative;
+
+  margin-bottom: 20px;
+
+  background: #fafafa;
+  border: 1px solid #cccccc;
+  border-radius: 2px;
+
+  overflow: hidden;
+}
+
+.boot-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 13px 18px;
+
+  background: #f0f0f0;
+  border-bottom: 1px solid #d4d4d4;
+
+  color: #555555;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.boot-terminal-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.boot-terminal-dots {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 7px;
+}
+
+.boot-terminal-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.boot-terminal-dots span:nth-child(1) {
+  background: #111111;
+}
+
+.boot-terminal-dots span:nth-child(2) {
+  background: #888888;
+}
+
+.boot-terminal-dots span:nth-child(3) {
+  background: #cccccc;
+}
+
+.boot-terminal-body {
+  min-height: 155px;
+  padding: 20px 24px;
+
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.boot-terminal-body p {
+  margin: 0 0 7px;
+}
+
+.boot-terminal-success {
+  color: #555555;
+}
+
+.boot-terminal-success strong {
+  color: #111111;
+}
+
+.boot-terminal-wait {
+  color: #777777;
+}
+
+.boot-terminal-wait strong {
+  color: #555555;
+}
+
+.boot-terminal-command {
+  margin-top: 14px;
+
+  color: #111111;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+.boot-terminal-prompt {
+  margin-right: 5px;
+  color: #888888;
+}
+
+.boot-terminal-output {
+  color: #333333;
+  overflow-wrap: anywhere;
+
+  animation: boot-fade-in 0.3s ease;
+}
+
+.boot-cursor {
+  display: inline-block;
+  margin-left: 2px;
+
+  color: #111111;
+
+  animation: boot-blink 1s infinite;
+}
+
+.boot-terminal-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  padding: 10px 18px;
+
+  border-top: 1px solid #e0e0e0;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.boot-dashboard {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1.15fr);
+
+  align-items: stretch;
+  gap: 20px;
+}
+
+.boot-card {
+  position: relative;
+  min-width: 0;
+
+  padding: 24px;
+
+  background: #ffffff;
+  border: 1px solid var(--boot-border);
+  border-radius: 2px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.boot-card:hover {
+  border-color: #111111;
+  box-shadow: 4px 4px 0 #eeeeee;
+}
+
+.boot-card-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 15px;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.boot-card-index svg {
+  color: #111111;
+}
+
+.boot-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin-bottom: 18px;
+}
+
+.boot-card-heading h2 {
+  margin: 0;
+
+  color: #111111;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.boot-card-label {
+  display: block;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.boot-card p {
+  margin: 7px 0;
+
+  color: #444444;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.boot-card h3 {
+  color: #111111;
+}
+
+/* =========================================
+   CURRENT STATUS
+========================================= */
+
+.boot-status-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.boot-status-details {
+  flex: 1;
+}
+
+.boot-status-item {
+  padding: 12px 0;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.boot-status-item:first-child {
+  padding-top: 0;
+}
+
+.boot-status-item:last-child {
+  border-bottom: none;
+}
+
+.boot-status-item p {
+  margin-bottom: 0;
+}
+
+.boot-card .boot-available {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #111111;
+  font-weight: 600;
+}
+
+.boot-available-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  background: #111111;
+  border-radius: 50%;
+
+  animation: boot-pulse 2s infinite;
+}
+
+/* =========================================
+   GITHUB PROFILE
+========================================= */
+
+.boot-github-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid #dddddd;
+}
+
+.boot-github-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.boot-github-info svg {
+  flex-shrink: 0;
+}
+
+.boot-github-info h3 {
+  margin: 0 0 4px;
+
+  color: #111111;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.boot-github-info span {
+  color: #777777;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.boot-github-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 10px 13px;
+
+  color: #ffffff;
+  background: #111111;
+  border: 1px solid #111111;
+
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.boot-github-button:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+/* =========================================
+   COMMON LINKS
+========================================= */
+
+.boot-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-top: 18px;
+
+  color: #111111;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boot-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* =========================================
+   LIVE TECHNOLOGY NEWS
+========================================= */
+
+.boot-news-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.boot-news-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.boot-news-header .boot-card-heading {
+  margin-bottom: 0;
+}
+
+.boot-news-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  color: #555555;
+  font-family: monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.boot-news-live > span {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+
+  background: #111111;
+  border-radius: 50%;
+
+  animation: boot-pulse 1.5s infinite;
+}
+
+.boot-news-card .boot-news-subtitle {
+  margin: 12px 0 15px;
+
+  color: #777777;
+  font-size: 12px;
+}
+
+.boot-news-list {
+  flex: 1;
+  min-height: 210px;
+}
+
+.boot-news-article {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+
+  padding: 15px 0;
+
+  border-bottom: 1px solid #e5e5e5;
+
+  color: #111111;
+  text-decoration: none;
+
+  transition: opacity 0.2s ease;
+}
+
+.boot-news-article:hover {
+  opacity: 0.65;
+}
+
+.boot-news-number {
+  padding-top: 3px;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.boot-news-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.boot-news-content h3 {
+  margin: 0;
+
+  color: #111111;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
+}
+
+.boot-news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  margin-top: 8px;
+
+  color: #777777;
+  font-size: 11px;
+}
+
+.boot-news-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.boot-news-arrow {
+  flex-shrink: 0;
+  color: #555555;
+
+  transition: transform 0.2s ease;
+}
+
+.boot-news-article:hover .boot-news-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   NEWS FOOTER & NAVIGATION
+========================================= */
+
+.boot-news-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.boot-news-footer .boot-link {
+  margin-top: 0;
+}
+
+.boot-news-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.boot-news-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  background: #ffffff;
+  color: #111111;
+
+  border: 1px solid #cccccc;
+  border-radius: 0;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.boot-news-controls button:hover {
+  background: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+.boot-news-controls > span {
+  color: #777777;
+  font-family: monospace;
+  font-size: 11px;
+}
+
+/* =========================================
+   NEWS LOADING SKELETON
+========================================= */
+
+.boot-news-skeleton {
+  flex: 1;
+}
+
+.boot-news-skeleton > div {
+  padding: 15px 0;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.boot-news-skeleton span {
+  display: block;
+
+  height: 10px;
+  margin-bottom: 10px;
+
+  background: #e5e5e5;
+  border-radius: 2px;
+
+  animation: boot-pulse 1.5s infinite;
+}
+
+.boot-news-skeleton span:first-child {
+  width: 90%;
+}
+
+.boot-news-skeleton span:last-child {
+  width: 45%;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.boot-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-top: 24px;
+  padding: 18px 0;
+
+  border-top: 1px solid #dddddd;
+}
+
+.boot-loading-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #666666;
+  font-size: 12px;
+}
+
+.boot-spinner {
+  flex-shrink: 0;
+
+  color: #111111;
+
+  animation: boot-spin 1.2s linear infinite;
+}
+
+.boot-timer {
+  color: #555555;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+/* =========================================
+   LOADING INDICATOR
+========================================= */
+
+.boot-progress {
+  width: 100%;
+  height: 2px;
+
+  background: #e5e5e5;
+  overflow: hidden;
+}
+
+.boot-progress-indicator {
+  width: 30%;
+  height: 100%;
+
+  background: #111111;
+
+  animation: boot-progress 2s ease-in-out infinite;
+}
+
+.boot-bottom-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding-top: 14px;
+
+  color: #777777;
+  font-family: monospace;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes boot-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes boot-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes boot-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes boot-progress {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(340%);
+  }
+}
+
+@keyframes boot-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1024px) {
+  .boot-screen {
+    padding: 90px 5% 30px;
+  }
+
+  .boot-dashboard {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 15px;
+  }
+
+  .boot-card {
+    padding: 20px;
+  }
+
+  .boot-intro h1 {
+    letter-spacing: -2.5px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .boot-screen {
+    padding: 85px 5% 25px;
+    background-size: 25px 25px;
+  }
+
+  .boot-header {
+    padding-bottom: 15px;
+  }
+
+  .boot-brand {
+    font-size: 16px;
+  }
+
+  .boot-connection {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+  }
+
+  .boot-intro {
+    padding: 25px 0 20px;
+  }
+
+  .boot-intro h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    letter-spacing: -1.5px;
+  }
+
+  .boot-intro h1 span {
+    -webkit-text-stroke: 1px #111111;
+  }
+
+  .boot-intro p {
+    font-size: 13px;
+  }
+
+  .boot-eyebrow,
+  .boot-section-number {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .boot-terminal-header {
+    padding: 12px 14px;
+    font-size: 10px;
+  }
+
+  .boot-terminal-body {
+    min-height: 155px;
+    padding: 18px;
+    font-size: 12px;
+  }
+
+  .boot-terminal-bottom {
+    padding: 10px 14px;
+    font-size: 9px;
+  }
+
+  .boot-dashboard {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .boot-card {
+    padding: 20px;
+  }
+
+  .boot-card-heading h2 {
+    font-size: 21px;
+  }
+
+  .boot-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .boot-bottom-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 400px) {
+  .boot-screen {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .boot-brand {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .boot-connection {
+    font-size: 8px;
+  }
+
+  .boot-intro h1 {
+    font-size: 30px;
+  }
+
+  .boot-card {
+    padding: 16px;
+  }
+
+  .boot-news-content h3 {
+    font-size: 13px;
+  }
+
+  .boot-github-button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-screen *,
+  .boot-screen *::before,
+  .boot-screen *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   GLOBAL CONNECTION ERROR SCREEN
+========================================= */
+
+.boot-error-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  padding: 30px;
+
+  background-color: #ffffff;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 40px 40px;
+
+  color: #111111;
+  text-align: center;
+  box-sizing: border-box;
+  cursor: auto;
+}
+
+.boot-error-label {
+  color: #777777;
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.boot-error-screen h1 {
+  margin: 25px 0;
+
+  color: #111111;
+  font-size: clamp(40px, 7vw, 85px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -3px;
+}
+
+.boot-error-screen h1 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #111111;
+}
+
+.boot-error-screen p {
+  max-width: 480px;
+  margin: 6px 0;
+
+  color: #666666;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.boot-retry-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 25px;
+  padding: 14px 25px;
+
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.boot-retry-button:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+.boot-retry-button:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .boot-error-screen h1 {
+    font-size: 42px;
+    letter-spacing: -1.5px;
+  }
+
+  .boot-error-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+

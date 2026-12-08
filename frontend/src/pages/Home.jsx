@@ -1,9 +1,12 @@
+
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import heroImage from "../assets/hero_1.png";
 
 import api from "../services/api";
+
+import { usePortfolio } from "../context/PortfolioContext";
 
 import "./Home.css";
 
@@ -21,33 +24,82 @@ function Home() {
   // Home API data
   // --------------------------------------------------
 
-  const [homeData, setHomeData] = useState(null);
+  const { initialHomeData } = usePortfolio() || {};
 
-  const [loading, setLoading] = useState(true);
+const [homeData, setHomeData] = useState(
+  initialHomeData || null
+);
 
-  const [error, setError] = useState(null);
+const [loading, setLoading] = useState(
+  !initialHomeData
+);
 
+const [error, setError] = useState(null);
   // --------------------------------------------------
-  // Fetch Home data
+  // Fetch Home data without artificial delay
   // --------------------------------------------------
 
-  useEffect(() => {
-    const fetchHomeData = async () => {
-      try {
-        const response = await api.get("/home");
 
+useEffect(() => {
+
+  // Reuse data already fetched by App.jsx
+
+  if (initialHomeData) {
+    return;
+  }
+
+  // Fallback request if initial data is unavailable
+
+  const controller = new AbortController();
+
+  let active = true;
+
+  const fetchHomeData = async () => {
+
+    try {
+
+      const response = await api.get("/home", {
+        signal: controller.signal,
+      });
+
+      if (active) {
         setHomeData(response.data.data);
-      } catch (error) {
-        console.error("Failed to fetch home data:", error);
+      }
 
-        setError("Failed to load portfolio content.");
-      } finally {
+    } catch (error) {
+
+      if (!active || controller.signal.aborted) {
+        return;
+      }
+
+      console.error(
+        "Failed to fetch home data:",
+        error
+      );
+
+      setError(
+        "Failed to load portfolio content."
+      );
+
+    } finally {
+
+      if (active) {
         setLoading(false);
       }
-    };
 
-    fetchHomeData();
-  }, []);
+    }
+
+  };
+
+  fetchHomeData();
+
+  return () => {
+    active = false;
+    controller.abort();
+  };
+
+}, [initialHomeData]);
+
 
   // --------------------------------------------------
   // Mouse movement
@@ -67,17 +119,12 @@ function Home() {
   };
 
   // --------------------------------------------------
-  // Loading state
+  // Local loading state
+  // Global loading screen is managed by App.jsx
   // --------------------------------------------------
 
   if (loading) {
-    return (
-      <section className="home-section">
-        <div className="home-container">
-          Loading...
-        </div>
-      </section>
-    );
+    return null;
   }
 
   // --------------------------------------------------
@@ -344,3 +391,4 @@ function Home() {
 }
 
 export default Home;
+
