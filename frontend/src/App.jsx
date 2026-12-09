@@ -302,7 +302,7 @@ function App() {
         "[Portfolio] Entering portfolio..."
       );
 
-    }, 2000);
+    }, 3000);
 
     return () => clearTimeout(timer);
 

@@ -1121,3 +1121,17 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[data-scroll-section] {
+  scroll-margin-top: 90px;
+}
+
+.nav-link {
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
+}

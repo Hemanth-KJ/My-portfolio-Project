@@ -1,43 +1,122 @@
-import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 
 import "./Navbar.css";
 
-// =========================================================
-// NAVIGATION ITEMS
-// =========================================================
-
 const navItems = [
-  { name: "Home", path: "/" },
-  { name: "About", path: "/about" },
-  { name: "Education", path: "/education" },
-  { name: "Skills", path: "/skills" },
-  { name: "Projects", path: "/projects" },
-  { name: "Resume", path: "/resume" },
-  { name: "Contact", path: "/contact" },
+  { name: "Home", path: "/", section: "home" },
+  { name: "About", path: "/about", section: "about" },
+  { name: "Education", path: "/education", section: "education" },
+  { name: "Skills", path: "/skills", section: "skills" },
+  { name: "Projects", path: "/projects", section: "projects" },
+  { name: "Resume", path: "/resume", section: "resume" },
+  { name: "Contact", path: "/contact", section: "contact" },
 ];
-
-// =========================================================
-// NAVBAR COMPONENT
-// =========================================================
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+
+  const location = useLocation();
+
+  const isScrollingPortfolio = location.pathname === "/";
 
   const closeMenu = () => {
     setMenuOpen(false);
   };
+
+  // =========================================
+  // SCROLL SPY
+  // =========================================
+
+  useEffect(() => {
+    if (!isScrollingPortfolio) {
+      return;
+    }
+
+    const sections = navItems
+      .map((item) => document.getElementById(item.section))
+      .filter(Boolean);
+
+    if (!sections.length) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visibleSections = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              a.boundingClientRect.top -
+              b.boundingClientRect.top
+          );
+
+        if (visibleSections.length > 0) {
+          setActiveSection(
+            visibleSections[0].target.id
+          );
+        }
+      },
+      {
+        root: null,
+        rootMargin: "-20% 0px -65% 0px",
+        threshold: 0,
+      }
+    );
+
+    sections.forEach((section) => {
+      observer.observe(section);
+    });
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [isScrollingPortfolio]);
+
+  // =========================================
+  // NAVIGATION LINK CLASS
+  // =========================================
+
+  const getNavClass = (item, isActive) => {
+    if (isScrollingPortfolio) {
+      return `nav-link ${
+        activeSection === item.section ? "active" : ""
+      }`;
+    }
+
+    return `nav-link ${isActive ? "active" : ""}`;
+  };
+
+  const getMobileNavClass = (item, isActive) => {
+    if (isScrollingPortfolio) {
+      return `mobile-nav-link ${
+        activeSection === item.section ? "active" : ""
+      }`;
+    }
+
+    return `mobile-nav-link ${isActive ? "active" : ""}`;
+  };
+
+  // =========================================
+  // RENDER
+  // =========================================
 
   return (
     <header className={`navbar ${menuOpen ? "is-open" : ""}`}>
       <div className="navbar-inner">
 
         {/* LOGO */}
+
         <Link
           to="/"
           className="navbar-logo"
-          onClick={closeMenu}
+          onClick={() => {
+            closeMenu();
+            setActiveSection("home");
+          }}
         >
           <span className="logo-box">H</span>
 
@@ -47,6 +126,7 @@ function Navbar() {
         </Link>
 
         {/* DESKTOP NAVIGATION */}
+
         <nav className="navbar-links">
           {navItems.map((item) => (
             <NavLink
@@ -54,7 +134,7 @@ function Navbar() {
               to={item.path}
               end={item.path === "/"}
               className={({ isActive }) =>
-                `nav-link ${isActive ? "active" : ""}`
+                getNavClass(item, isActive)
               }
             >
               <span>{item.name}</span>
@@ -63,9 +143,9 @@ function Navbar() {
         </nav>
 
         {/* RIGHT ACTIONS */}
+
         <div className="navbar-actions">
 
-          {/* ADMIN ICON */}
           <Link
             to="/admin"
             className="admin-nav-link"
@@ -77,6 +157,7 @@ function Navbar() {
           </Link>
 
           {/* MOBILE MENU BUTTON */}
+
           <button
             type="button"
             className={`menu-button ${menuOpen ? "open" : ""}`}
@@ -98,16 +179,15 @@ function Navbar() {
       </div>
 
       {/* MOBILE MENU */}
+
       <div className="mobile-menu">
         <div className="mobile-menu-content">
 
-          {/* MOBILE HEADER */}
           <div className="mobile-menu-header">
             <span>INDEX / 00</span>
             <span>PORTFOLIO / 2026</span>
           </div>
 
-          {/* MOBILE NAVIGATION */}
           <nav className="mobile-navigation">
             {navItems.map((item, index) => (
               <NavLink
@@ -119,7 +199,7 @@ function Navbar() {
                   "--delay": `${index * 0.07}s`,
                 }}
                 className={({ isActive }) =>
-                  `mobile-nav-link ${isActive ? "active" : ""}`
+                  getMobileNavClass(item, isActive)
                 }
               >
                 <span className="mobile-index">
@@ -139,7 +219,6 @@ function Navbar() {
             ))}
           </nav>
 
-          {/* MOBILE FOOTER */}
           <div className="mobile-menu-footer">
             <div>
               <span>SOFTWARE ENGINEER</span>
